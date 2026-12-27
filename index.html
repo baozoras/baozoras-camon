@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | baozoras ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff78a8;
+  --gold: #ffe0a0;
+  --dark: #100b20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, #48244e 0%, #21152f 45%, #0c0917 100%);
+  overflow-x: hidden;
+}
+
+#stars, #effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff2c9;
+  box-shadow: 0 0 10px #fff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: 1; transform: scale(1.8); }
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 16px;
+  position: relative;
+}
+
+.intro {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 6vw, 53px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 18px 0;
+  color: #fff1dc;
+  text-shadow: 0 0 30px #ff91bd77;
+}
+
+.subtitle {
+  color: #ddcce7;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* HỘP QUÀ */
+
+.gift-scene {
+  width: 280px;
+  height: 265px;
+  margin: 25px auto;
+  position: relative;
+  perspective: 1000px;
+  display: grid;
+  place-items: center;
+}
+
+.glow {
+  position: absolute;
+  width: 240px;
+  height: 160px;
+  border-radius: 50%;
+  background: #ff6da8;
+  filter: blur(65px);
+  opacity: .4;
+  animation: glow 2.5s infinite alternate;
+}
+
+@keyframes glow {
+  to { transform: scale(1.25); opacity: .7; }
+}
+
+.gift {
+  width: 160px;
+  height: 145px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: floating 3s infinite ease-in-out;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 20px #0009);
+}
+
+@keyframes floating {
+  50% { transform: translateY(-12px) rotateY(8deg); }
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 160px;
+  height: 105px;
+  border-radius: 5px 5px 12px 12px;
+  background: linear-gradient(135deg, #ff9bbb, #cd3574);
+  box-shadow: inset -15px 0 25px #761a4b66;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  left: 65px;
+  height: 100%;
+  width: 30px;
+  background: linear-gradient(90deg, #e7ad4d, #fff2c1, #e7ad4d);
+}
+
+.lid {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  left: -8px;
+  width: 176px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffb2ca, #e23f82);
+  transform-origin: 10% 100%;
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 5px 10px #0003;
+}
+
+.lid::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, #ffe3a0, #fff5cf, #d69a41);
+}
+
+.bow {
+  position: absolute;
+  z-index: 5;
+  top: -3px;
+  left: 65px;
+  width: 28px;
+  height: 20px;
+  border: 7px solid var(--gold);
+  border-radius: 50% 50% 10% 50%;
+  transform: rotate(20deg);
+  transition: .4s;
+}
+
+.bow::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: -7px;
+  width: 28px;
+  height: 20px;
+  border: 7px solid var(--gold);
+  border-radius: 50% 50% 50% 10%;
+}
+
+.gift.opened {
+  animation: none;
+  transform: translateY(35px) rotateY(20deg);
+}
+
+.gift.opened .lid {
+  transform: translate(-20px,-100px) rotate(-35deg) rotateX(-20deg);
+}
+
+.gift.opened .bow {
+  opacity: 0;
+}
+
+.hint {
+  font-size: 13px;
+  color: #f6d2e4;
+  letter-spacing: 1px;
+}
+
+.open-btn {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border-radius: 40px;
+  border: 1px solid #ffe4ad;
+  background: linear-gradient(135deg, #ffe9b6, #f5b85e);
+  color: #391d35;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 30px #f9bd6866;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* CODE */
+
+#letterSection {
+  display: none;
+  padding: 35px 15px 65px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.code-panel {
+  background: #0b1020;
+  border: 1px solid #755881;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 20px 60px #0008;
+  color: #b9f5d0;
+  font: 13px/1.85 monospace;
+  overflow-wrap: anywhere;
+  transition: opacity .8s, transform .8s;
+}
+
+.code-header {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff667f;
+}
+
+.dot:nth-child(2) { background: #ffd36e; }
+.dot:nth-child(3) { background: #71dca0; }
+
+.code-line {
+  min-height: 1.85em;
+  white-space: pre-wrap;
+}
+
+.prompt { color: #d88bff; }
+
+.cursor {
+  display: inline-block;
+  height: 15px;
+  width: 8px;
+  background: #b9f5d0;
+  animation: blink .8s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* LÁ THƯ */
+
+.letter {
+  display: none;
+  position: relative;
+  margin: 30px auto;
+  padding: clamp(28px, 5vw, 55px);
+  color: #493143;
+  background: linear-gradient(145deg, #fffaf0, #f5e7d7);
+  box-shadow: 0 25px 75px #0009;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1.95;
+  animation: paperIn 1.3s ease both;
+}
+
+@keyframes paperIn {
+  from { opacity: 0; transform: translateY(40px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #d6b895;
+  pointer-events: none;
+}
+
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 26px);
+  text-align: center;
+  color: #9d315d;
+  line-height: 1.5;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.letter p {
+  margin-bottom: 17px;
+  position: relative;
+}
+
+.closing {
+  text-align: center;
+  color: #a33464;
+  font-weight: 700;
+  margin-top: 28px;
+}
+
+.signature {
+  text-align: right;
+  color: #87335c;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  margin-top: 35px;
+}
+
+.final-thanks {
+  display: none;
+  text-align: center;
+  padding: 35px 12px;
+  color: #ffe5bc;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(21px, 4vw, 30px);
+  line-height: 1.6;
+  animation: paperIn 1.5s ease both;
+}
+
+.replay {
+  display: none;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.replay button {
+  border: 1px solid #ffdbac;
+  background: transparent;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 23px;
+  cursor: pointer;
+}
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 7px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 20;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width:600px) {
+  .code-panel { padding: 15px; font-size: 11px; }
+  .letter { font-size: 14px; padding: 28px 22px; }
+  .letter::before { inset: 8px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="effects"></div>
+
+<!-- MÀN HÌNH HỘP QUÀ -->
+<section class="screen" id="intro">
+  <div class="intro">
+
+    <div class="eyebrow">A little gift for you</div>
+
+    <h1>
+      Dành tặng những người<br>
+      đã đồng hành cùng Bảo
+    </h1>
+
+    <p class="subtitle">
+      Có một điều Bảo muốn gửi đến mọi người<br>
+      trước khi năm nay khép lại…
+    </p>
+
+    <div class="gift-scene">
+      <div class="glow"></div>
+
+      <div class="gift" id="gift" role="button" tabindex="0"
+           aria-label="Mở hộp quà">
+        <div class="box"></div>
+        <div class="lid"></div>
+        <div class="bow"></div>
+      </div>
+    </div>
+
+    <div class="hint" id="hint">
+      ✨ Chạm vào hộp quà để mở ✨
+    </div>
+
+    <button class="open-btn" id="openBtn">
+      MỞ MÓN QUÀ ❤️
+    </button>
+
+  </div>
+</section>
+
+<!-- MÀN HÌNH LÁ THƯ -->
+<section id="letterSection">
+  <div class="container">
+
+    <div class="code-panel" id="codePanel">
+      <div class="code-header">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div id="codeLines"></div>
+      <span class="cursor" id="cursor"></span>
+    </div>
+
+    <!-- NỘI DUNG LÁ THƯ -->
+    <article class="letter" id="letter">
+
+      <h2>
+        ❤️ GỬI ĐẾN TẤT CẢ NHỮNG NGƯỜI
+        VẪN CÒN Ở BÊN BẢO
+      </h2>
+
+      <p>
+        Cảm ơn mọi người vì đã vẫn ở đây, bên cạnh Bảo
+        trong những ngày cuối cùng của năm. ❤️
+      </p>
+
+      <p>
+        Thật lòng mà nói, năm nay có lẽ là một năm không
+        mấy dễ dàng đối với Bảo. Từ chuyện học hành, tình
+        cảm đến những dự định còn dang dở, có những thứ
+        đã không diễn ra như Bảo mong muốn. Đôi lúc mọi
+        thứ cứ chông chênh, có quá nhiều điều phải suy
+        nghĩ, lo toan và cũng có những lúc chẳng biết
+        phải bắt đầu lại từ đâu.
+      </p>
+
+      <p>
+        Nhưng nhìn lại, Bảo nhận ra rằng mình vẫn còn
+        rất nhiều điều đáng quý. Đó là mọi người – những
+        người vẫn dành thời gian trò chuyện, vui chơi,
+        sẻ chia và ở bên Bảo, dù mỗi người đều có cuộc
+        sống, những áp lực và khó khăn riêng.
+      </p>
+
+      <p>
+        Bảo cũng hiểu rằng năm nay chẳng phải chỉ riêng
+        Bảo mới vất vả. Ai cũng có những câu chuyện riêng,
+        những nỗi lo không dễ nói thành lời và những áp
+        lực mà đôi khi chẳng ai nhìn thấy. Vì vậy, nếu
+        trong năm qua có lúc Bảo vô tâm, chưa đủ tinh tế,
+        chưa thể quan tâm hay đáp lại mọi người nhiều
+        như mong muốn thì mong mọi người thông cảm cho
+        Bảo nhé.
+      </p>
+
+      <p>
+        Dù năm nay chúng ta đã trải qua những gì, vui có,
+        buồn có, được mất cũng có, thì việc đến những
+        ngày cuối năm này chúng ta vẫn còn có thể gặp
+        nhau, trò chuyện và dành cho nhau những tiếng
+        cười đã là một điều rất đáng trân trọng rồi.
+      </p>
+
+      <p>
+        Bảo không mong điều gì quá lớn lao, chỉ mong tất
+        cả chúng ta bước sang năm mới sẽ bình an hơn,
+        vui vẻ hơn, mọi chuyện dần thuận lợi và những
+        điều còn dang dở trong năm cũ sẽ có một cái kết
+        thật đẹp.
+      </p>
+
+      <p>
+        Cảm ơn vì đã xuất hiện, cảm ơn vì đã ở lại và
+        cảm ơn vì đã cùng Bảo đi qua thêm một năm nữa.
+      </p>
+
+      <p>
+        Mong rằng năm mới chúng ta vẫn sẽ tiếp tục đồng
+        hành, cùng nhau tạo thêm nhiều kỷ niệm đẹp và
+        cùng nhau đi xa hơn nữa nhé! ❤️
+      </p>
+
+      <p class="closing">
+        Bảo xin cảm ơn tất cả mọi người rất nhiều ạ! 🫰🏻
+      </p>
+
+      <p class="signature">
+        — baozoras xin cảm ơn
+      </p>
+
+    </article>
+
+    <div class="final-thanks" id="finalThanks">
+      Cảm ơn vì đã xuất hiện trong hành trình của Bảo. ❤️
+      <br>
+      Hẹn gặp lại mọi người ở một năm mới thật đẹp!
+    </div>
+
+    <div class="replay" id="replay">
+      <button onclick="location.reload()">
+        ↻ XEM LẠI MÓN QUÀ
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// TẠO SAO LẤP LÁNH
+const stars = document.getElementById('stars');
+
+for(let i = 0; i < 100; i++) {
+  const star = document.createElement('i');
+  star.className = 'star';
+
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  star.style.opacity = .2 + Math.random() * .7;
+
+  stars.appendChild(star);
+}
+
+// PHÁO GIẤY
+function confetti() {
+  const colors = [
+    '#ffd98a', '#ff78a8', '#d6a8ff',
+    '#fff1c4', '#a8f0d0'
+  ];
+
+  for(let i = 0; i < 85; i++) {
+    const piece = document.createElement('i');
+
+    piece.className = 'confetti';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = 2.5 + Math.random() * 3 + 's';
+    piece.style.animationDelay = Math.random() * .8 + 's';
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 6500);
+  }
+}
+
+// MỞ HỘP QUÀ
+let started = false;
+
+const gift = document.getElementById('gift');
+const openBtn = document.getElementById('openBtn');
+
+function openGift() {
+  if(started) return;
+
+  started = true;
+
+  gift.classList.add('opened');
+
+  document.getElementById('hint').textContent =
+    '💖 Một lời nhắn đang được gửi đến bạn…';
+
+  openBtn.disabled = true;
+  openBtn.textContent = 'ĐANG MỞ QUÀ…';
+
+  setTimeout(() => {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('letterSection').style.display = 'block';
+
+    window.scrollTo(0, 0);
+
+    confetti();
+    typeCode();
+  }, 1250);
+}
+
+gift.addEventListener('click', openGift);
+openBtn.addEventListener('click', openGift);
+
+gift.addEventListener('keydown', e => {
+  if(e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openGift();
+  }
+});
+
+// NỘI DUNG CODE CHẠY RA
+const message = {
+  title: '❤️ GỬI ĐẾN TẤT CẢ NHỮNG NGƯỜI VẪN CÒN Ở BÊN BẢO',
+
+  paragraphs: [
+    'Cảm ơn mọi người vì đã vẫn ở đây, bên cạnh Bảo trong những ngày cuối cùng của năm. ❤️',
+
+    'Thật lòng mà nói, năm nay có lẽ là một năm không mấy dễ dàng đối với Bảo. Từ chuyện học hành, tình cảm đến những dự định còn dang dở, có những thứ đã không diễn ra như Bảo mong muốn. Đôi lúc mọi thứ cứ chông chênh, có quá nhiều điều phải suy nghĩ, lo toan và cũng có những lúc chẳng biết phải bắt đầu lại từ đâu.',
+
+    'Nhưng nhìn lại, Bảo nhận ra rằng mình vẫn còn rất nhiều điều đáng quý. Đó là mọi người – những người vẫn dành thời gian trò chuyện, vui chơi, sẻ chia và ở bên Bảo, dù mỗi người đều có cuộc sống, những áp lực và khó khăn riêng.',
+
+    'Bảo cũng hiểu rằng năm nay chẳng phải chỉ riêng Bảo mới vất vả. Ai cũng có những câu chuyện riêng, những nỗi lo không dễ nói thành lời và những áp lực mà đôi khi chẳng ai nhìn thấy. Vì vậy, nếu trong năm qua có lúc Bảo vô tâm, chưa đủ tinh tế, chưa thể quan tâm hay đáp lại mọi người nhiều như mong muốn thì mong mọi người thông cảm cho Bảo nhé.',
+
+    'Dù năm nay chúng ta đã trải qua những gì, vui có, buồn có, được mất cũng có, thì việc đến những ngày cuối năm này chúng ta vẫn còn có thể gặp nhau, trò chuyện và dành cho nhau những tiếng cười đã là một điều rất đáng trân trọng rồi.',
+
+    'Bảo không mong điều gì quá lớn lao, chỉ mong tất cả chúng ta bước sang năm mới sẽ bình an hơn, vui vẻ hơn, mọi chuyện dần thuận lợi và những điều còn dang dở trong năm cũ sẽ có một cái kết thật đẹp.',
+
+    'Cảm ơn vì đã xuất hiện, cảm ơn vì đã ở lại và cảm ơn vì đã cùng Bảo đi qua thêm một năm nữa.',
+
+    'Mong rằng năm mới chúng ta vẫn sẽ tiếp tục đồng hành, cùng nhau tạo thêm nhiều kỷ niệm đẹp và cùng nhau đi xa hơn nữa nhé! ❤️',
+
+    'Bảo xin cảm ơn tất cả mọi người rất nhiều ạ! 🫰🏻'
+  ],
+
+  signature: '— baozoras xin cảm ơn'
+};
+
+const wait = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+// HIỆU ỨNG GÕ TỪNG KÝ TỰ
+async function typeLine(parent, text) {
+  const line = document.createElement('div');
+  line.className = 'code-line';
+
+  const prompt = document.createElement('span');
+  prompt.className = 'prompt';
+  prompt.textContent = '› ';
+
+  line.appendChild(prompt);
+  parent.appendChild(line);
+
+  for(const character of text) {
+    line.appendChild(document.createTextNode(character));
+
+    // Tốc độ đánh máy
+    await wait(character === ' ' ? 7 : 13);
+  }
+}
+
+async function typeCode() {
+  const output = document.getElementById('codeLines');
+  const cursor = document.getElementById('cursor');
+
+  const allLines = [
+    message.title,
+    '',
+    ...message.paragraphs.flatMap((paragraph, index) =>
+      index === 0 ? [paragraph, ''] : [paragraph, '']
+    ),
+    message.signature,
+    '',
+    '// Đang ghép những dòng code thành một lá thư...'
+  ];
+
+  for(const line of allLines) {
+    await typeLine(output, line);
+    await wait(line === '' ? 100 : 250);
+  }
+
+  // Hoàn thành hiệu ứng gõ
+  cursor.style.display = 'none';
+
+  await wait(1000);
+
+  // Code biến mất
+  const panel = document.getElementById('codePanel');
+
+  panel.style.opacity = '0';
+  panel.style.transform = 'translateY(-20px) scale(.98)';
+
+  await wait(900);
+
+  panel.style.display = 'none';
+
+  // Lá thư xuất hiện
+  document.getElementById('letter').style.display = 'block';
+
+  await wait(1500);
+
+  // Lời cảm ơn cuối cùng
+  const final = document.getElementById('finalThanks');
+  final.style.display = 'block';
+
+  document.getElementById('replay').style.display = 'block';
+
+  confetti();
+}
+</script>
+
+</body>
+</html>
